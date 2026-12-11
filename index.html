@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bela Vista: Discord novo</title>
+<meta name="claude:search" content="Proposta de reorganização do Discord de um servidor de jogo para a reinauguração, explicada para quem não entende de Discord. Lista compacta dos canais e cargos novos, o caminho de entrada, como limpar as mensagens antigas, o cronograma e as decisões pendentes.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1224);--alt:light-dark(#f4f6fb,#111a33);--ink:light-dark(#111827,#e6ebf7);--mute:light-dark(#5b6476,#97a3bf);--line:light-dark(#e5e8f0,#1f2a47);--blue:light-dark(#1446e0,#6f9bff);--red:light-dark(#d63b3b,#ff7a7a);--green:light-dark(#128a52,#4fd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:880px;margin:0 auto;padding:0 16px}
+header{background:#0b1f66;color:#fff;padding:32px 0 26px}
+header h1{font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0 0 8px}
+header p{margin:0;color:#c8d4ff;max-width:62ch}
+.nums{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:14px;color:#c8d4ff}
+.nums b{color:#fff;font-size:16px}
+.nums s{opacity:.6}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav .w{display:flex;gap:4px;padding-block:6px}
+nav a{color:var(--mute);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--alt);color:var(--ink);outline:none}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+h2{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;max-width:68ch}
+h3{font-size:13px;margin:18px 0 6px;color:var(--mute);font-weight:600}
+code{font:12.5px ui-monospace,Consolas,monospace}
+.box{background:var(--alt);border-radius:8px;padding:10px 14px;font-size:14px;margin:12px 0 0}
+.box b{color:var(--blue)}
+/* glossário */
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px 20px;font-size:14px}
+.gl b{color:var(--ink)}
+.gl span{color:var(--mute)}
+/* lista de canais */
+.list{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,150px);gap:4px 14px;padding:7px 12px;border-top:1px solid var(--line);font-size:14px;align-items:baseline}
+.row:first-child{border-top:0}
+.row.cat{background:var(--alt);font-weight:600;font-size:13px}
+.row .n{font-weight:500}
+.row .v{color:var(--mute);font-size:12.5px}
+.row .old{grid-column:2/-1;font-size:12.5px;color:var(--mute)}
+.row .old:before{content:"substitui: "}
+.row.staff .n{color:var(--mute)}
+/* cargos */
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:0 24px}
+.r{display:grid;grid-template-columns:10px minmax(0,130px) minmax(0,1fr);gap:2px 10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:baseline}
+.r i{width:10px;height:10px;border-radius:50%;display:block;transform:translateY(1px)}
+.r b{font-weight:600}
+.r span{color:var(--mute)}
+.r em{grid-column:3;font-style:normal;font-size:12.5px;color:var(--mute);opacity:.85}
+.r em:before{content:"junta: "}
+/* passos */
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;font-size:14px}
+ol.steps li:before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps b{display:block}
+ol.steps span{color:var(--mute)}
+/* tabela simples */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mute);font-weight:600}
+td.m{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--alt)}
+.rec{color:var(--green);font-weight:600}
+/* linha do tempo */
+.tl{display:grid;gap:0}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ev b{color:var(--blue);font-size:13px}
+.ev.d b{color:var(--red)}
+.ev.d{font-weight:600}
+.ev span{color:var(--mute)}
+.ev strong{color:var(--ink)}
+footer{padding:20px 0 36px;color:var(--mute);font-size:13px}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.row .d{grid-column:1/-1;order:3;color:var(--mute)}.row .old{grid-column:1/-1;order:4}.r{grid-template-columns:10px minmax(0,1fr)}.r span,.r em{grid-column:2}.ev{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <h1>Bela Vista: como o Discord fica na reinauguração</h1>
+    <p>A ideia é reabrir o mesmo Discord, sem perder ninguém, mas arrumado: menos canais, menos cargos e um jeito fácil de entrar no jogo. As mensagens antigas saem da frente, mas ficam guardadas.</p>
+    <div class="nums">
+      <span><b>2.247</b> membros continuam</span>
+      <span>canais: <s>~90</s> → <b>27</b></span>
+      <span>cargos: <s>51</s> → <b>21</b></span>
+      <span>entrar: <s>entrevista</s> → <b>3 passos</b></span>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Seções"><div class="w">
+  <a href="#termos">Termos</a><a href="#hoje">Como está</a><a href="#canais">Canais</a><a href="#cargos">Cargos</a><a href="#entrada">Como entrar</a><a href="#limpeza">Limpeza</a><a href="#cronograma">Cronograma</a><a href="#decisoes">Decisões</a>
+</div></nav>
+
+<main class="w">
+
+<section id="termos">
+  <h2>Antes de ler: 4 palavras</h2>
+  <div class="gl">
+    <div><b>Canal</b> <span>· uma sala de conversa, como um grupo de WhatsApp.</span></div>
+    <div><b>Categoria</b> <span>· uma pasta que agrupa canais.</span></div>
+    <div><b>Cargo</b> <span>· uma etiqueta na pessoa que decide o que ela vê e pode fazer.</span></div>
+    <div><b>Bot</b> <span>· um robô do servidor que libera acesso, abre ticket e avisa coisas sozinho.</span></div>
+  </div>
+</section>
+
+<section id="hoje">
+  <h2>Como está hoje</h2>
+  <p class="sub">Muita gente entrou e ficou parada na porta. Os canais estão quase todos sem movimento há meses.</p>
+  <table>
+    <tr><th>O quê</th><th>Hoje</th><th>O que isso quer dizer</th></tr>
+    <tr><td>Membros</td><td>2.247</td><td class="m">Base grande, vale não perder.</td></tr>
+    <tr><td>Ainda "Imigrante"</td><td><b style="color:var(--red)">~2.160</b></td><td class="m">Entraram no Discord e nunca foram liberados para jogar.</td></tr>
+    <tr><td>Canais</td><td>~90</td><td class="m">5 canais só para novidades; suporte espalhado em dois lugares.</td></tr>
+    <tr><td>Cargos</td><td>51</td><td class="m">Uns 20 só de staff; 7 tipos de VIP.</td></tr>
+    <tr><td>Última mensagem</td><td>jul a ago/2026</td><td class="m">Avisos, regras e changelog parados há 4 meses ou mais.</td></tr>
+  </table>
+</section>
+
+<section id="canais">
+  <h2>Canais novos</h2>
+  <p class="sub">O jogador vê só o que precisa. Embaixo de cada canal, os canais de hoje que ele substitui.</p>
+  <div class="list" id="canais-l"></div>
+</section>
+
+<section id="cargos">
+  <h2>Cargos novos</h2>
+  <p class="sub">Do mais alto para o mais baixo. "Junta" diz quais cargos de hoje viram esse.</p>
+  <div id="cargos-l"></div>
+  <p class="sub" style="margin-top:10px;font-size:13px">ADV 1, 2, 3 e Banido continuam iguais. Cargos de hoje que não aparecem aqui são apagados depois de conferir que estão vazios.</p>
+</section>
+
+<section id="entrada">
+  <h2>Como o jogador entra</h2>
+  <p class="sub">Tudo pelo bot, sem esperar entrevista. É o mesmo sistema já testado no Discord do Extração.</p>
+  <ol class="steps">
+    <li><div><b>Entra no Discord</b><span>Cai no canal 🚪 como-entrar e lê o passo a passo.</span></div></li>
+    <li><div><b>Digita o código de acesso</b><span>Clica em "Usar código" e vira Cidadão. O código vem da staff, de um ticket ou da entrevista.</span></div></li>
+    <li><div><b>Libera o jogo</b><span>No canal 🎮 entrar-no-jogo, preenche nome, sobrenome e o número que aparece no jogo. O nome no Discord vira "Nome Sobrenome | número".</span></div></li>
+  </ol>
+  <div class="box"><b>Para quem já está parado como Imigrante:</b> um código único da reinauguração, divulgado no anúncio e válido por 7 dias.</div>
+</section>
+
+<section id="limpeza">
+  <h2>Como somem as mensagens antigas</h2>
+  <p class="sub">O Discord não deixa apagar mensagem antiga em massa. Então cada canal é copiado vazio, com as mesmas configurações, e o antigo vai para uma pasta escondida chamada ARQUIVO. Nada se perde.</p>
+  <table>
+    <tr><th>O que fazer</th><th>Com quais canais</th></tr>
+    <tr><td><span class="tag">Copiar vazio</span></td><td class="m">regras, chat-geral, chat-imigrante, rede-social e os 5 das profissões</td></tr>
+    <tr><td><span class="tag">Juntar num só</span></td><td class="m">os 6 de novidades, os 4 de entrada, os 4 de suporte, loja-vip + cupons, clipes + lives-on, os logs</td></tr>
+    <tr><td><span class="tag">Manter</span></td><td class="m">fóruns de empregos, mansões e sugestões (só tirar posts velhos); canais da staff</td></tr>
+    <tr><td><span class="tag">Esconder no ARQUIVO</span></td><td class="m">bela-vista, discord, corrida, cds-ilegal, produtos-ilegal, moderator-only, salas de voz que sobram</td></tr>
+  </table>
+  <div class="box"><b>Cuidado na troca:</b> o canal copiado é outro canal para o Discord. Bots, avisos automáticos do jogo e links precisam ser apontados para o novo. Depois de 30 dias sem ninguém sentir falta, o ARQUIVO pode ser apagado.</div>
+</section>
+
+<section id="cronograma">
+  <h2>Cronograma</h2>
+  <p class="sub">"D" é o dia da reabertura, que ainda não tem data (só depois do Extração). Antes disso o público não vê nada mudando.</p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<section id="decisoes">
+  <h2>O que falta decidir</h2>
+  <p class="sub">Em verde, a recomendação.</p>
+  <table>
+    <tr><th>Decisão</th><th>Opções</th><th>Por quê</th></tr>
+    <tbody id="dec"></tbody>
+  </table>
+</section>
+
+</main>
+<footer><div class="w">Proposta para avaliação. Nada foi alterado no Discord ainda. Levantamento feito em 11/12/2026.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+const canais=[
+["🏁 Início","todos veem"],
+["👋 boas-vindas","Mensagem automática para quem chega","só o bot escreve","novo"],
+["📜 regras","Regras do Discord e do jogo","só leitura","regras, bela-vista"],
+["📢 novidades","Anúncios e atualizações, tudo num lugar","staff escreve","avisos, changelog, changelog-old, atualizações, alterações, alterações-gerais"],
+["🚪 como-entrar","Passo a passo e o botão do código","quem chegou agora","allowlist, liberar-al, como-jogar, allowlist-codiguin"],
+["🎮 entrar-no-jogo","Libera a conta do jogo","Cidadão","connect-fivem"],
+["📡 Servidor","só leitura"],
+["🟢 status","Se o jogo está online e quantos jogadores","só o bot","status-servidor"],
+["📖 guia","Comandos e informações do jogo","Cidadão","comandos-e-animações, cds-informativos"],
+["💎 vip","Planos e cupons","todos","loja-vip, cupons"],
+["🏠 mansões","Um post por mansão","VIP","mansões"],
+["💬 Comunidade","Cidadão conversa"],
+["💬 geral","Conversa livre","Cidadão","chat-geral"],
+["💬 recepção","Quem ainda não entrou tira dúvidas","quem chegou agora","chat-imigrante"],
+["📸 rede-social","Fotos do personagem","Cidadão","rede-social"],
+["🎬 clipes-e-lives","Clipes e aviso de live","Cidadão","clipes, lives-on"],
+["💡 sugestões","Uma ideia por post","Cidadão","sugestões"],
+["💼 empregos","Vagas dentro do jogo","Cidadão","empregos"],
+["🚓 Profissões","só quem tem a profissão"],
+["polícia · hospital · mecânica · oab · restaurantes","Chat de cada profissão","cargo da profissão","os mesmos de hoje"],
+["🎫 Suporte","todos"],
+["🎫 abrir-ticket","Um botão para cada problema: suporte, bug, denúncia, recorrer ban","todos","abrir-ticket, reportar-bug, report-crash, recorrer-banimento"],
+["⛔ punições","Advertências e banimentos","só o bot","advertencias, banimentos"],
+["🔊 Voz","salas de áudio"],
+["Aguardando · Suporte 1 · Suporte 2","Atendimento por voz","todos","as 7 salas de suporte"],
+["Geral 1 · Geral 2","Conversa por voz","Cidadão","novo"],
+["🔒 Só a staff","o jogador não vê",1],
+["Staff","chat, regras e IDs da staff, comandos, famílias + 3 salas de voz","staff","chat-staff, avisos-staff, regras-staff, id-staff, comandos, familias",1],
+["Dev","demandas, testes e projetos","staff","demandas-dev, demandas-dev2, projetos-players, moderator-only",1],
+["Logs","registros automáticos do bot e do jogo","staff","logs-codigos, painel-codigos, log-setagens, perdeu-wl, log-entrada-dc, log-tickets, log-auditoria",1],
+["ARQUIVO","canais antigos guardados, só leitura","direção","todo o resto",1]];
+$('canais-l').innerHTML=canais.map(c=>c.length<=3
+ ?`<div class="row cat"><span>${c[0]}</span><span class="v">${c[1]}</span></div>`
+ :`<div class="row${c[4]?' staff':''}"><span class="n">${c[0]}</span><span class="d">${c[1]}</span><span class="v">${c[2]}</span><span class="old">${c[3]}</span></div>`).join('');
+
+const cargos=[["Staff",[
+["#d63b3b","Dono","manda em tudo","Ceo"],
+["#e07a3b","Direção","administra o Discord, vê o arquivo","Diretor"],
+["#8d99b8","Bot","só o necessário para cada robô","BOT, BOTS, Pro5M BOT, Loritta"],
+["#e0a53b","Admin","canais, cargos e banimentos","Administrador"],
+["#3b8de0","Moderador","expulsa, castiga, apaga mensagens","Moderador, Resp. Tickets, Resp. Eventos, Equipe VAR"],
+["#128a52","Suporte","atende tickets e libera acesso","Suporte, Suporte em Teste, Helper, Equipe staff, Equipe Ticket, Equipe WL, Equipe AL/Entrevista"],
+["#7b5bd6","Dev","programa o jogo","Dev, Equipe DEV, Studio Dev, Modelador 3D"],
+["#d65b9b","Mídia","posta novidades e artes","Mídia/Design, Film Maker, Equipe Vendas"]]],
+["Quem apoia",[
+["#d4a017","VIP Ouro","benefícios, cor e mansões","Vip Milionário, Vip Black, Vip Diamante"],
+["#9aa3b5","VIP Prata","benefícios e cor","Vip Platina, Vip Ouro"],
+["#b8743f","VIP Bronze","benefícios no jogo","Vip Prata, Vip Bronze"],
+["#d65bd6","Booster","quem impulsiona o Discord","Server Booster"],
+["#2fb3a6","Parceiro","streamers e parceiros","Streamer, Parceiros VIP"],
+["#1446e0","Fundador","quem jogar na semana da volta (só enfeite)","novo"]]],
+["Jogadores",[
+["#5b8cff","Profissões","Polícia, Médico, Mecânico, Advogado","os mesmos"],
+["#128a52","Cidadão","liberado para jogar","Cidadão, Acesso Liberação, Whitelist"],
+["#8d99b8","Imigrante","acabou de chegar","Imigrante"]]]];
+$('cargos-l').innerHTML=cargos.map(([g,l])=>`<h3>${g}</h3><div class="roles">`+l.map(([c,n,p,j])=>`<div class="r"><i style="background:${c}"></i><b>${n}</b><span>${p}</span><em>${j}</em></div>`).join('')+'</div>').join('');
+
+const tl=[
+["3 semanas antes","Montar escondido","canais, cargos, bot e avisos do jogo prontos sem ninguém ver; descrição e banner novos"],
+["2 semanas antes","Trocar","canais velhos para o ARQUIVO, novos abertos, segurança revisada"],
+["10 dias antes","Testar","a staff faz o caminho inteiro de entrada e abre um ticket de teste"],
+["7 dias antes","Anunciar","um aviso para todos com a arte nova e um evento do Discord com dia e hora"],
+["3 a 1 dia antes","Contagem","uma novidade do jogo por dia; código de entrada liberado na véspera"],
+["Dia D","Reabertura","jogo no ar, staff no suporte por voz, cargo Fundador para quem entrar",1],
+["1ª semana","Segurar o pessoal","evento no fim de semana, ranking valendo, correções a cada 2 ou 3 dias"]];
+$('tl').innerHTML=tl.map(([w,t,d,x])=>`<div class="ev${x?' d':''}"><b>${w}</b><div><strong>${t}</strong> <span>· ${d}</span></div></div>`).join('');
+
+const dec=[
+["Entrevista para entrar",["Para todos","Só para quem a staff chamar","Acabar"],1,"Entrevistar 2.160 pessoas trava a volta."],
+["Quem está parado como Imigrante",["Código da reinauguração","Tratar como novo"],0,"É o que traz essa gente de volta."],
+["Bot do Bela Vista",["Mesmo do Extração","Um bot separado"],1,"Os dois servidores rodam juntos sem se misturar."],
+["Tipos de VIP",["3","Manter os 7"],0,"Quem tem VIP hoje cai no tipo igual ou melhor."],
+["Mensagens antigas",["Guardar escondido","Apagar de vez"],0,"Apagar só depois de 30 dias."],
+["Nome",["Manter Bela Vista","Nome novo"],0,"É o nome que os 2.247 membros conhecem."]];
+$('dec').innerHTML=dec.map(([t,o,r,p])=>`<tr><td>${t}</td><td>${o.map((x,i)=>i===r?`<span class="rec">${x}</span>`:`<span class="m">${x}</span>`).join(' · ')}</td><td class="m">${p}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

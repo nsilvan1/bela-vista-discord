@@ -109,11 +109,11 @@ footer{padding:20px 0 36px;color:var(--mute);font-size:13px}
 
 <section id="hoje">
   <h2>Como está hoje</h2>
-  <p class="sub">Muita gente entrou e ficou parada na porta. Os canais estão quase todos sem movimento há meses.</p>
+  <p class="sub">Quase todo mundo está como Imigrante, que é o cargo que a pessoa recebe ao entrar no Discord. Os canais estão quase todos sem movimento há meses.</p>
   <table>
     <tr><th>O quê</th><th>Hoje</th><th>O que isso quer dizer</th></tr>
     <tr><td>Membros</td><td>2.247</td><td class="m">Base grande, vale não perder.</td></tr>
-    <tr><td>Ainda "Imigrante"</td><td><b style="color:var(--red)">~2.160</b></td><td class="m">Entraram no Discord e nunca foram liberados para jogar.</td></tr>
+    <tr><td>Imigrante</td><td><b>~2.160</b></td><td class="m">O cargo de quem acabou de entrar. Na volta, todo mundo fica assim e começa do zero.</td></tr>
     <tr><td>Canais</td><td>~90</td><td class="m">5 canais só para novidades; suporte espalhado em dois lugares.</td></tr>
     <tr><td>Cargos</td><td>51</td><td class="m">Uns 20 só de staff; 7 tipos de VIP.</td></tr>
     <tr><td>Última mensagem</td><td>jul a ago/2026</td><td class="m">Avisos, regras e changelog parados há 4 meses ou mais.</td></tr>
@@ -141,7 +141,7 @@ footer{padding:20px 0 36px;color:var(--mute);font-size:13px}
     <li><div><b>Digita o código de acesso</b><span>Clica em "Usar código" e vira Cidadão. O código vem da staff, de um ticket ou da entrevista.</span></div></li>
     <li><div><b>Libera o jogo</b><span>No canal 🎮 entrar-no-jogo, preenche nome, sobrenome e o número que aparece no jogo. O nome no Discord vira "Nome Sobrenome | número".</span></div></li>
   </ol>
-  <div class="box"><b>Para quem já está parado como Imigrante:</b> um código único da reinauguração, divulgado no anúncio e válido por 7 dias.</div>
+  <div class="box"><b>Na reinauguração todo mundo começa do zero:</b> quem era Cidadão volta a ser Imigrante, e todos entram pelo mesmo caminho. Para não virar fila, sai um código único da reinauguração no anúncio, válido por 7 dias.</div>
 </section>
 
 <section id="limpeza">
@@ -234,12 +234,12 @@ const cargos=[["Staff",[
 ["Jogadores",[
 ["#5b8cff","Profissões","Polícia, Médico, Mecânico, Advogado","os mesmos"],
 ["#128a52","Cidadão","liberado para jogar","Cidadão, Acesso Liberação, Whitelist"],
-["#8d99b8","Imigrante","acabou de chegar","Imigrante"]]]];
+["#8d99b8","Imigrante","todo mundo ao entrar, automático","Imigrante"]]]];
 $('cargos-l').innerHTML=cargos.map(([g,l])=>`<h3>${g}</h3><div class="roles">`+l.map(([c,n,p,j])=>`<div class="r"><i style="background:${c}"></i><b>${n}</b><span>${p}</span><em>${j}</em></div>`).join('')+'</div>').join('');
 
 const tl=[
 ["3 semanas antes","Montar escondido","canais, cargos, bot e avisos do jogo prontos sem ninguém ver; descrição e banner novos"],
-["2 semanas antes","Trocar","canais velhos para o ARQUIVO, novos abertos, segurança revisada"],
+["2 semanas antes","Trocar","canais velhos para o ARQUIVO, novos abertos, todo mundo de volta para Imigrante, segurança revisada; conferir que quem entra recebe Imigrante na hora"],
 ["10 dias antes","Testar","a staff faz o caminho inteiro de entrada e abre um ticket de teste"],
 ["7 dias antes","Anunciar","um aviso para todos com a arte nova e um evento do Discord com dia e hora"],
 ["3 a 1 dia antes","Contagem","uma novidade do jogo por dia; código de entrada liberado na véspera"],
@@ -249,7 +249,7 @@ $('tl').innerHTML=tl.map(([w,t,d,x])=>`<div class="ev${x?' d':''}"><b>${w}</b><d
 
 const dec=[
 ["Entrevista para entrar",["Para todos","Só para quem a staff chamar","Acabar"],1,"Entrevistar 2.160 pessoas trava a volta."],
-["Quem está parado como Imigrante",["Código da reinauguração","Tratar como novo"],0,"É o que traz essa gente de volta."],
+["Todo mundo volta para Imigrante?",["Sim, todos do zero","Manter quem já era Cidadão"],0,"Começo igual para todos, com o código de 7 dias para entrar rápido."],
 ["Bot do Bela Vista",["Mesmo do Extração","Um bot separado"],1,"Os dois servidores rodam juntos sem se misturar."],
 ["Tipos de VIP",["3","Manter os 7"],0,"Quem tem VIP hoje cai no tipo igual ou melhor."],
 ["Mensagens antigas",["Guardar escondido","Apagar de vez"],0,"Apagar só depois de 30 dias."],
